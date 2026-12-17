@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
     - name: Скачивание кода из репозитория
@@ -17,13 +17,13 @@ jobs:
     - name: Установка .NET SDK
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '8.0.x'
+        dotnet-version: '10.0.x'
 
-    - name: Восстановление зависимостей
-      run: dotnet restore Test/Lab.Tests.csproj
+    - name: Сборка основного проекта (Lab)
+      run: dotnet build Lab/Lab.csproj
 
-    - name: Сборка проекта и тестов
-      run: dotnet build Test/Lab.Tests.csproj --no-restore
+    - name: Сборка проекта тестов (Test)
+      run: dotnet build Test/Lab.Tests.csproj
 
     - name: Запуск тестов NUnit
       run: dotnet test Test/Lab.Tests.csproj --no-build --verbosity normal
