@@ -1,0 +1,29 @@
+name: Build and Test C# NUnit
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Скачивание кода из репозитория
+      uses: actions/checkout@v4
+
+    - name: Установка .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Восстановление зависимостей
+      run: dotnet restore Test/Lab.Tests.csproj
+
+    - name: Сборка проекта и тестов
+      run: dotnet build Test/Lab.Tests.csproj --no-restore
+
+    - name: Запуск тестов NUnit
+      run: dotnet test Test/Lab.Tests.csproj --no-build --verbosity normal
