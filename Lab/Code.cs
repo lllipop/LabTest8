@@ -71,7 +71,7 @@ class Program
         Console.WriteLine("RESULT_COUNT=" + indexes.Count);
         Console.WriteLine("RESULT_INDICES=" + string.Join(",", indexes));
 
-        if (indexes.Count == 0)
+        if (indexes.Count == 1)
         {
             Console.WriteLine("В массиве нет элементов, больших C.");
         }
